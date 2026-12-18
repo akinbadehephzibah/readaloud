@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1f3f8">
+  <meta name="description" content="ReadFlow turns your notes and documents into spoken words.">
+  <title>ReadFlow — Listen to your text</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ReadFlow home"><span class="brand-mark">R</span><span>Read<span class="brand-accent">Flow</span></span></a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a class="active" href="#reader">Reader</a><a href="#features">Features</a><a href="#how-it-works">How it works</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme"><span id="themeIcon">☾</span><span id="themeLabel">Dark mode</span></button>
+  </header>
+
+  <main>
+    <div class="breadcrumb"><a href="#">Home</a><span>/</span><span>Productivity tools</span><span>/</span><strong>Text to Speech Reader</strong></div>
+    <section class="reader-card" id="reader">
+      <div class="intro">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL READING SPACE</div>
+        <h1>Give your words a <span>voice.</span></h1>
+        <p>Paste your notes, settle in, and listen at your own pace.</p>
+      </div>
+
+      <div class="editor-heading">
+        <label for="textInput">Your text</label>
+        <div class="counts"><span id="wordCount">0 words</span><span class="count-separator">·</span><span id="charCount">0 characters</span></div>
+      </div>
+      <textarea id="textInput" spellcheck="true" placeholder="Paste or type your notes here...&#10;&#10;ReadFlow will turn your text into speech."></textarea>
+      <div class="editor-tools">
+        <span class="helper-text">Tip: longer notes work best when split into clear paragraphs.</span>
+        <div class="tool-buttons">
+          <button class="text-button" id="sampleBtn" type="button">Try a sample</button>
+          <button class="text-button" id="copyBtn" type="button">Copy text</button>
+          <button class="text-button danger-text" id="clearBtn" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="setting voice-setting">
+          <label for="voiceSelect">Voice</label>
+          <select id="voiceSelect"><option value="">Loading available voices…</option></select>
+          <span class="setting-note" id="voiceNote">Voices depend on your browser and device.</span>
+        </div>
+        <div class="setting">
+          <div class="range-label"><label for="speedRange">Reading speed</label><output id="speedValue">1.0×</output></div>
+          <input id="speedRange" type="range" min="0.5" max="2.5" step="0.05" value="1">
+          <div class="range-ends"><span>0.5×</span><span>2.5×</span></div>
+        </div>
+        <div class="setting">
+          <div class="range-label"><label for="pitchRange">Pitch</label><output id="pitchValue">1.0</output></div>
+          <input id="pitchRange" type="range" min="0.5" max="2" step="0.1" value="1">
+          <div class="range-ends"><span>Low</span><span>High</span></div>
+        </div>
+        <div class="setting">
+          <div class="range-label"><label for="volumeRange">Volume</label><output id="volumeValue">100%</output></div>
+          <input id="volumeRange" type="range" min="0" max="1" step="0.05" value="1">
+          <div class="range-ends"><span>Quiet</span><span>Loud</span></div>
+        </div>
+      </div>
+
+      <div class="player">
+        <div class="player-top">
+          <div class="now-reading"><span class="sound-icon">♫</span><div><strong id="playerTitle">Ready when you are</strong><small id="playerSubtitle">Paste some text and press Speak.</small></div></div>
+          <span class="status-pill" id="statusPill"><span class="status-dot"></span> Ready</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta"><span id="elapsedTime">00:00</span><span id="progressPercent">0%</span><span id="totalTime">--:--</span></div>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Estimated reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="progress-fill" id="progressFill"></div><div class="progress-knob" id="progressKnob"></div></div>
+          <div class="progress-hint">Progress and 10-second skips are estimates; browser voices do not expose an exact audio timeline.</div>
+        </div>
+        <div class="controls">
+          <button class="control-button secondary-control" id="backBtn" type="button" aria-label="Go back 10 seconds" title="Back 10 seconds"><span class="skip-number">10</span><span class="skip-arrow">↶</span></button>
+          <button class="control-button secondary-control" id="replayBtn" type="button" aria-label="Replay from beginning" title="Replay">⟲</button>
+          <button class="control-button primary-control" id="speakBtn" type="button"><span>▶</span> Speak</button>
+          <button class="control-button secondary-control" id="pauseBtn" type="button" disabled>Ⅱ <span>Pause</span></button>
+          <button class="control-button secondary-control" id="resumeBtn" type="button" disabled>▶ <span>Resume</span></button>
+          <button class="control-button stop-control" id="stopBtn" type="button" disabled>■ <span>Stop</span></button>
+          <button class="control-button secondary-control" id="forwardBtn" type="button" aria-label="Go forward 10 seconds" title="Forward 10 seconds"><span class="skip-number">10</span><span class="skip-arrow">↷</span></button>
+        </div>
+        <div class="player-footer"><span id="playbackMessage">Ready — your reading session will appear here.</span><button class="subtle-link" id="saveBtn" type="button">Save notes locally</button></div>
+      </div>
+
+      <section class="read-along" aria-label="Read along text">
+        <div class="read-along-heading"><div><span class="live-dot"></span><strong>Read along</strong></div><span>Current sentence</span></div>
+        <p id="currentSentence">Your spoken sentence will appear here as you listen.</p>
+      </section>
+      <div class="privacy-note"><span>⌑</span> Your text stays in this browser for reading. It is not uploaded to a server.</div>
+    </section>
+
+    <section class="below-section" id="features">
+      <div class="section-kicker">MADE FOR FOCUS</div>
+      <h2>A calmer way to get through your reading.</h2>
+      <p class="section-description">Listen while you study, review notes, or give your eyes a break.</p>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon violet">◷</span><h3>Your pace, your way</h3><p>Slow things down or speed through familiar material with adjustable playback speed.</p></article>
+        <article class="feature-card"><span class="feature-icon teal">♫</span><h3>Choose a voice</h3><p>Pick from the voices available on your device and adjust pitch and volume.</p></article>
+        <article class="feature-card"><span class="feature-icon amber">▤</span><h3>Stay with the text</h3><p>Follow the current sentence while the reader speaks, and keep track of your session.</p></article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works"><div><div class="section-kicker">SIMPLE BY DESIGN</div><h2>How to use ReadFlow</h2></div><ol><li><span>01</span><div><strong>Paste your text</strong><p>Add notes, an article, or any text you want to hear.</p></div></li><li><span>02</span><div><strong>Choose your settings</strong><p>Select a voice, speed, pitch, and volume.</p></div></li><li><span>03</span><div><strong>Press Speak</strong><p>Pause, resume, replay, or move through your reading.</p></div></li></ol></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">R</span><span>Read<span class="brand-accent">Flow</span></span></a><span>Made for the way you learn.</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
