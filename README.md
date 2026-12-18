@@ -29,37 +29,3 @@ For best browser compatibility, use a current version of Chrome or Edge. Voice a
 ## Important browser speech limitation
 
 The Web Speech API speaks text through the browser's speech engine. It does not expose a real audio file or reliable audio timestamp. For that reason, the 10-second skip and progress bar are estimates based on average speaking speed and restart at a nearby sentence boundary. Exact seeking requires generated audio (for example, an MP3 from a text-to-speech service), which can be added in a later version.
-
-## Optional Python backend
-
-The first frontend prototype does not need the backend. To run the optional Flask API:
-
-```bash
-cd backend
-python -m venv .venv
-# Windows:
-.venv\\Scripts\\activate
-# macOS/Linux:
-source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
-```
-
-API endpoints:
-- `GET http://127.0.0.1:5000/api/health`
-- `POST http://127.0.0.1:5000/api/validate-text` with JSON: `{"text":"Hello ReadFlow"}`
-
-## Project structure
-
-```text
-ReadFlow/
-├── frontend/
-│   ├── index.html
-│   ├── css/style.css
-│   ├── js/script.js
-│   └── assets/
-├── backend/
-│   ├── app.py
-│   └── requirements.txt
-└── README.md
-```
